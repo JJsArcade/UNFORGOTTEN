@@ -1,0 +1,496 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://toxic_dark_ui_pack_v2/godot/toxic_dark_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/bars_orbs/bar_bg.png" id="3_bar_bg"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/bars_orbs/bar_trail_damage.png" id="4_bar_trail"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/bars_orbs/bar_fill_toxic_acid.png" id="5_bar_toxic"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/bars_orbs/bar_frame.png" id="6_bar_frame"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_rusted_blood_normal.png" id="7_btn_red_n"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_rusted_blood_hover.png" id="8_btn_red_h"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_rusted_blood_pressed.png" id="9_btn_red_p"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/panel_translucent_venom_stone.png" id="10_panel_banner"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/panel_opaque_blight_purple.png" id="11_panel_draft"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_blight_purple_normal.png" id="12_btn_purp_n"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_blight_purple_hover.png" id="13_btn_purp_h"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_blight_purple_pressed.png" id="14_btn_purp_p"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/slots_controls/slot_rarity_rare_blue.png" id="15_slot_rare"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/icons_16x16/icon_45_skill_slash.png" id="16_icon_slash"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rally_bg"]
+texture = ExtResource("3_bar_bg")
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rally_fill"]
+texture = ExtResource("4_bar_trail")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hp_bg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hp_fill"]
+texture = ExtResource("5_bar_toxic")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_reset_n"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("7_btn_red_n")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_reset_h"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("8_btn_red_h")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_reset_p"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("9_btn_red_p")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_banner"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("10_panel_banner")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_draft_panel"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("11_panel_draft")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_n"]
+content_margin_left = 10.0
+content_margin_top = 34.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = ExtResource("12_btn_purp_n")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_h"]
+content_margin_left = 10.0
+content_margin_top = 34.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = ExtResource("13_btn_purp_h")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_p"]
+content_margin_left = 10.0
+content_margin_top = 34.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = ExtResource("14_btn_purp_p")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+texture_filter = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme = ExtResource("2_theme")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+
+[node name="TopRow" type="HBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlayerBox" type="VBoxContainer" parent="RootMargin/TopRow"]
+custom_minimum_size = Vector2(156, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PlayerHPLabel" type="Label" parent="RootMargin/TopRow/PlayerBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "KNIGHT  100 / 100"
+
+[node name="PlayerBarStack" type="Control" parent="RootMargin/TopRow/PlayerBox"]
+custom_minimum_size = Vector2(156, 15)
+layout_mode = 2
+
+[node name="RallyHealthBar" type="ProgressBar" parent="RootMargin/TopRow/PlayerBox/PlayerBarStack"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_rally_bg")
+theme_override_styles/fill = SubResource("StyleBoxTexture_rally_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="RootMargin/TopRow/PlayerBox/PlayerBarStack"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxTexture_hp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="BarFrame" type="NinePatchRect" parent="RootMargin/TopRow/PlayerBox/PlayerBarStack"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_bar_frame")
+patch_margin_left = 8
+patch_margin_top = 5
+patch_margin_right = 8
+patch_margin_bottom = 5
+
+[node name="PlayerStateLabel" type="Label" parent="RootMargin/TopRow/PlayerBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "State: Idle"
+
+[node name="CenterBox" type="VBoxContainer" parent="RootMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="RoundLabel" type="Label" parent="RootMargin/TopRow/CenterBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "ROUND 1"
+horizontal_alignment = 1
+
+[node name="AdaptationsLabel" type="Label" parent="RootMargin/TopRow/CenterBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.78, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "None"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BadgeRow" type="HFlowContainer" parent="RootMargin/TopRow/CenterBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 3
+
+[node name="BossBox" type="VBoxContainer" parent="RootMargin/TopRow"]
+custom_minimum_size = Vector2(156, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="BossHPLabel" type="Label" parent="RootMargin/TopRow/BossBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "LICH KING  180 / 180"
+horizontal_alignment = 2
+
+[node name="BossHealthBar" type="ProgressBar" parent="RootMargin/TopRow/BossBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(156, 15)
+layout_mode = 2
+max_value = 180.0
+value = 180.0
+show_percentage = false
+
+[node name="BarFrame" type="NinePatchRect" parent="RootMargin/TopRow/BossBox/BossHealthBar"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_bar_frame")
+patch_margin_left = 8
+patch_margin_top = 5
+patch_margin_right = 8
+patch_margin_bottom = 5
+
+[node name="ResetMemoryButton" type="Button" parent="RootMargin/TopRow/BossBox"]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_reset_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_reset_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_reset_p")
+text = "Reset Memory"
+
+[node name="AdaptationBanner" type="PanelContainer" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -185.0
+offset_top = 84.0
+offset_right = 185.0
+offset_bottom = 124.0
+grow_horizontal = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_banner")
+
+[node name="BannerLabel" type="Label" parent="AdaptationBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+theme_override_font_sizes/font_size = 10
+text = "NIGHTBORNE ADAPTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OutcomeLabel" type="Label" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -24.0
+offset_right = 190.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "NIGHTBORNE SLAIN!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CombatCalloutLabel" type="Label" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 126.0
+offset_right = 140.0
+offset_bottom = 158.0
+grow_horizontal = 2
+theme = ExtResource("2_theme")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "BAITED!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="."]
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -18.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(0.88, 0.91, 0.98, 0.8)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Move: A/D  |  Jump: Space  |  Drop: S+Space  |  Attack: J  |  DownSlam: S+J  |  Roll: Shift  |  Parry: L"
+horizontal_alignment = 1
+
+[node name="MutationDraftPanel" type="PanelContainer" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -226.0
+offset_top = -62.0
+offset_right = 226.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_draft_panel")
+
+[node name="DraftVBox" type="VBoxContainer" parent="MutationDraftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DraftTitle" type="Label" parent="MutationDraftPanel/DraftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_font_sizes/font_size = 11
+text = "CHOOSE A MUTATION FOR NEXT ROUND (Press 1 or 2, or Click)"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="MutationDraftPanel/DraftVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="CardButton1" type="Button" parent="MutationDraftPanel/DraftVBox/CardsRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(202, 108)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_p")
+text = "[1] Mutation 1"
+autowrap_mode = 2
+
+[node name="RarityFrame" type="TextureRect" parent="MutationDraftPanel/DraftVBox/CardsRow/CardButton1"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.0
+offset_top = 6.0
+offset_right = 14.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("15_slot_rare")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MutationIcon" type="TextureRect" parent="MutationDraftPanel/DraftVBox/CardsRow/CardButton1/RarityFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_icon_slash")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardButton2" type="Button" parent="MutationDraftPanel/DraftVBox/CardsRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(202, 108)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_p")
+text = "[2] Mutation 2"
+autowrap_mode = 2
+
+[node name="RarityFrame" type="TextureRect" parent="MutationDraftPanel/DraftVBox/CardsRow/CardButton2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.0
+offset_top = 6.0
+offset_right = 14.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("15_slot_rare")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MutationIcon" type="TextureRect" parent="MutationDraftPanel/DraftVBox/CardsRow/CardButton2/RarityFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_icon_slash")
+expand_mode = 1
+stretch_mode = 5

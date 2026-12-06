@@ -1,0 +1,1303 @@
+{
+  "format": "pixelforge-fx",
+  "version": 1,
+  "name": "fx-slash2-violet",
+  "width": 80,
+  "height": 64,
+  "anchor": [
+    40,
+    32
+  ],
+  "palette": {
+    "h": "#1d1240",
+    "v": "#4b2fa8",
+    "l": "#8a6cf0",
+    "p": "#d4c8ff",
+    "W": "#ffffff"
+  },
+  "symbols": {
+    "spark-w": [
+      "WW"
+    ],
+    "spark-p": [
+      "pp"
+    ],
+    "spark-l": [
+      "l"
+    ]
+  },
+  "effects": {
+    "slash-arc": {
+      "frames": 9,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 31,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            40,
+            42
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 35,
+          "width": [
+            13,
+            8
+          ],
+          "arc": [
+            -160.5,
+            7.5
+          ],
+          "squash": [
+            1,
+            0.95
+          ],
+          "tilt": 0,
+          "reveal": 0.5,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            40,
+            42
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 35,
+          "width": [
+            5,
+            3
+          ],
+          "arc": [
+            -172,
+            14
+          ],
+          "squash": [
+            1,
+            0.95
+          ],
+          "tilt": 0,
+          "reveal": 0.36,
+          "power": [
+            1.3,
+            0.75
+          ]
+        }
+      ]
+    },
+    "slash-diag": {
+      "frames": 8,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 32,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            16,
+            57
+          ],
+          "frames": [
+            0,
+            7
+          ],
+          "radius": 50,
+          "width": [
+            12,
+            7
+          ],
+          "arc": [
+            -80.0,
+            -4.6
+          ],
+          "squash": [
+            0.98,
+            0.96
+          ],
+          "tilt": 0,
+          "reveal": 0.5,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            16,
+            57
+          ],
+          "frames": [
+            0,
+            7
+          ],
+          "radius": 50,
+          "width": [
+            5,
+            3
+          ],
+          "arc": [
+            -88,
+            0
+          ],
+          "squash": [
+            0.98,
+            0.96
+          ],
+          "tilt": 0,
+          "reveal": 0.35,
+          "power": [
+            1.3,
+            0.75
+          ]
+        }
+      ]
+    },
+    "slash-thrust": {
+      "frames": 8,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 33,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "at": [
+            17.72,
+            139.86
+          ],
+          "frames": [
+            0,
+            1
+          ],
+          "radius": 112.2,
+          "look": "wake",
+          "width": [
+            6,
+            6
+          ],
+          "arc": [
+            -93.46,
+            -80.43
+          ],
+          "reveal": 0,
+          "power": [
+            1.0,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            17.72,
+            139.86
+          ],
+          "frames": [
+            0,
+            1
+          ],
+          "radius": 112.2,
+          "look": "edge",
+          "width": [
+            4,
+            2.5
+          ],
+          "arc": [
+            -97.03,
+            -73.28
+          ],
+          "reveal": 0,
+          "power": [
+            1.3,
+            0.75
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            17.72,
+            -75.86
+          ],
+          "frames": [
+            0,
+            1
+          ],
+          "radius": 112.2,
+          "look": "wake",
+          "width": [
+            6,
+            6
+          ],
+          "arc": [
+            93.46,
+            80.43
+          ],
+          "reveal": 0,
+          "power": [
+            0.97,
+            0.6789999999999999
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            17.72,
+            -75.86
+          ],
+          "frames": [
+            0,
+            1
+          ],
+          "radius": 112.2,
+          "look": "edge",
+          "width": [
+            4,
+            2.5
+          ],
+          "arc": [
+            97.03,
+            73.28
+          ],
+          "reveal": 0,
+          "power": [
+            1.261,
+            0.7275
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            29.19,
+            198.71
+          ],
+          "frames": [
+            1,
+            7
+          ],
+          "radius": 172.77,
+          "look": "wake",
+          "width": [
+            7,
+            5
+          ],
+          "arc": [
+            -95.39,
+            -74.74
+          ],
+          "reveal": 0,
+          "power": [
+            1.0,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            29.19,
+            198.71
+          ],
+          "frames": [
+            1,
+            7
+          ],
+          "radius": 172.77,
+          "look": "edge",
+          "width": [
+            4,
+            2.5
+          ],
+          "arc": [
+            -97.71,
+            -74.28
+          ],
+          "reveal": 0,
+          "power": [
+            1.3,
+            0.75
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            31.2,
+            -124.84
+          ],
+          "frames": [
+            1,
+            7
+          ],
+          "radius": 162.73,
+          "look": "wake",
+          "width": [
+            7,
+            5
+          ],
+          "arc": [
+            95.03,
+            74.51
+          ],
+          "reveal": 0,
+          "power": [
+            0.97,
+            0.6789999999999999
+          ]
+        },
+        {
+          "kind": "slash",
+          "at": [
+            31.2,
+            -124.84
+          ],
+          "frames": [
+            1,
+            7
+          ],
+          "radius": 162.73,
+          "look": "edge",
+          "width": [
+            4,
+            2.5
+          ],
+          "arc": [
+            97.49,
+            74.02
+          ],
+          "reveal": 0,
+          "power": [
+            1.261,
+            0.7275
+          ]
+        }
+      ]
+    },
+    "slash-cross": {
+      "frames": 10,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 34,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            -8,
+            80
+          ],
+          "frames": [
+            0,
+            9
+          ],
+          "radius": 70,
+          "width": [
+            9,
+            5
+          ],
+          "arc": [
+            -64.3,
+            -23.3
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.5,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            -8,
+            80
+          ],
+          "frames": [
+            0,
+            9
+          ],
+          "radius": 70,
+          "width": [
+            5,
+            3
+          ],
+          "arc": [
+            -70,
+            -20
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.4,
+          "power": [
+            1.3,
+            0.75
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            88,
+            80
+          ],
+          "frames": [
+            2,
+            9
+          ],
+          "radius": 70,
+          "width": [
+            9,
+            5
+          ],
+          "arc": [
+            -115.7,
+            -156.7
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.45,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            88,
+            80
+          ],
+          "frames": [
+            2,
+            9
+          ],
+          "radius": 70,
+          "width": [
+            5,
+            3
+          ],
+          "arc": [
+            -110,
+            -160
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.3,
+          "power": [
+            1.3,
+            0.75
+          ]
+        }
+      ]
+    },
+    "slash-uppercut": {
+      "frames": 9,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 35,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            33,
+            30
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 29,
+          "width": [
+            14,
+            9
+          ],
+          "arc": [
+            118.2,
+            -64.1
+          ],
+          "squash": [
+            0.98,
+            0.98
+          ],
+          "tilt": 0,
+          "reveal": 0.36,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            33,
+            30
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 29,
+          "width": [
+            5,
+            3
+          ],
+          "arc": [
+            132,
+            -72
+          ],
+          "squash": [
+            0.98,
+            0.98
+          ],
+          "tilt": 0,
+          "reveal": 0.24,
+          "power": [
+            1.3,
+            0.75
+          ]
+        }
+      ]
+    },
+    "slash-cleave": {
+      "frames": 10,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 48,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            26,
+            33
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 34,
+          "width": [
+            17,
+            10
+          ],
+          "arc": [
+            -80.2,
+            51.3
+          ],
+          "squash": [
+            0.98,
+            0.88
+          ],
+          "tilt": 0,
+          "reveal": 0.4,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            26,
+            33
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 34,
+          "width": [
+            8,
+            4
+          ],
+          "arc": [
+            -92,
+            58
+          ],
+          "squash": [
+            0.98,
+            0.88
+          ],
+          "tilt": 0,
+          "reveal": 0.32,
+          "power": [
+            1.3,
+            0.75
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            46,
+            60
+          ],
+          "frames": [
+            3,
+            9
+          ],
+          "radius": [
+            14,
+            22,
+            28
+          ],
+          "width": [
+            12,
+            9,
+            5
+          ],
+          "arc": [
+            -112,
+            -180
+          ],
+          "squash": [
+            1,
+            0.32
+          ],
+          "reveal": 0.25,
+          "power": [
+            1.35,
+            1,
+            0.55
+          ],
+          "floor": 60,
+          "cue": "hit"
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            46,
+            60
+          ],
+          "frames": [
+            3,
+            9
+          ],
+          "radius": [
+            14,
+            22,
+            28
+          ],
+          "width": [
+            12,
+            9,
+            5
+          ],
+          "arc": [
+            -68,
+            0
+          ],
+          "squash": [
+            1,
+            0.32
+          ],
+          "reveal": 0.25,
+          "power": [
+            1.35,
+            1,
+            0.55
+          ],
+          "floor": 60,
+          "cue": "hit"
+        }
+      ],
+      "emitters": [
+        {
+          "at": [
+            41,
+            56
+          ],
+          "ring": {
+            "radius": [
+              3,
+              6
+            ],
+            "arc": [
+              -172,
+              -104
+            ],
+            "even": true,
+            "outward": true
+          },
+          "burst": 6,
+          "start": 3,
+          "speed": [
+            3.0,
+            5.2
+          ],
+          "gravity": [
+            0,
+            0.42
+          ],
+          "drag": 0.03,
+          "life": [
+            4,
+            5
+          ],
+          "shapes": [
+            "spark-w",
+            "spark-p",
+            "spark-l"
+          ]
+        },
+        {
+          "at": [
+            54,
+            56
+          ],
+          "ring": {
+            "radius": [
+              3,
+              6
+            ],
+            "arc": [
+              -76,
+              -8
+            ],
+            "even": true,
+            "outward": true
+          },
+          "burst": 5,
+          "start": 3,
+          "speed": [
+            3.0,
+            5.2
+          ],
+          "gravity": [
+            0,
+            0.42
+          ],
+          "drag": 0.03,
+          "life": [
+            4,
+            5
+          ],
+          "shapes": [
+            "spark-w",
+            "spark-p",
+            "spark-l"
+          ]
+        }
+      ]
+    },
+    "slash-flick": {
+      "frames": 7,
+      "duration": {
+        "from": 30,
+        "to": 60,
+        "ease": "in"
+      },
+      "seed": 37,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            32,
+            47
+          ],
+          "frames": [
+            0,
+            5
+          ],
+          "radius": 25,
+          "width": [
+            7,
+            4
+          ],
+          "arc": [
+            -119.1,
+            -48.6
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.4,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            32,
+            47
+          ],
+          "frames": [
+            0,
+            5
+          ],
+          "radius": 25,
+          "width": [
+            4,
+            2
+          ],
+          "arc": [
+            -126,
+            -44
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.24,
+          "power": [
+            1.3,
+            0.75
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            44,
+            60
+          ],
+          "frames": [
+            1,
+            6
+          ],
+          "radius": 25,
+          "width": [
+            7,
+            4
+          ],
+          "arc": [
+            -119.1,
+            -48.6
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.4,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            44,
+            60
+          ],
+          "frames": [
+            1,
+            6
+          ],
+          "radius": 25,
+          "width": [
+            4,
+            2
+          ],
+          "arc": [
+            -126,
+            -44
+          ],
+          "squash": [
+            1,
+            1
+          ],
+          "tilt": 0,
+          "reveal": 0.24,
+          "power": [
+            1.3,
+            0.75
+          ]
+        }
+      ]
+    },
+    "slash-sweep": {
+      "frames": 9,
+      "duration": {
+        "from": 40,
+        "to": 80,
+        "ease": "in"
+      },
+      "seed": 38,
+      "looks": {
+        "wake": {
+          "colors": [
+            "v",
+            "l"
+          ],
+          "thresholds": [
+            0.2,
+            0.55
+          ],
+          "dither": 0.6
+        },
+        "edge": {
+          "colors": [
+            "l",
+            "p",
+            "W"
+          ],
+          "thresholds": [
+            0.25,
+            0.55,
+            0.82
+          ],
+          "halo": {
+            "color": "h",
+            "width": 2
+          }
+        }
+      },
+      "cleanup": {
+        "corners": true,
+        "strays": true
+      },
+      "layers": [
+        {
+          "kind": "slash",
+          "look": "wake",
+          "at": [
+            40,
+            48
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 36,
+          "width": [
+            28,
+            18
+          ],
+          "arc": [
+            156.9,
+            14.4
+          ],
+          "squash": [
+            1,
+            0.32
+          ],
+          "tilt": 0,
+          "reveal": 0.24,
+          "power": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "kind": "slash",
+          "look": "edge",
+          "at": [
+            40,
+            48
+          ],
+          "frames": [
+            0,
+            8
+          ],
+          "radius": 36,
+          "width": [
+            11,
+            7
+          ],
+          "arc": [
+            168,
+            8
+          ],
+          "squash": [
+            1,
+            0.32
+          ],
+          "tilt": 0,
+          "reveal": 0.2,
+          "power": [
+            1.3,
+            0.75
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://arena.gd" id="1_g8a64"]
+[ext_resource type="Texture2D" path="res://assets/environment/clouds.png" id="2_uvldv"]
+[ext_resource type="Texture2D" path="res://assets/environment/old-dark-castle-interior-background.png" id="3_nb1nt"]
+[ext_resource type="Texture2D" path="res://assets/environment/town.png" id="4_u834y"]
+[ext_resource type="Texture2D" path="res://assets/environment/gothic-castle-tileset.png" id="5_w3v2p"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="6_1s3fb"]
+[ext_resource type="Script" path="res://player.gd" id="7_1pekq"]
+[ext_resource type="PackedScene" path="res://boss.tscn" id="8_ffcej"]
+[ext_resource type="Script" path="res://arena_camera.gd" id="9_3vubs"]
+[ext_resource type="PackedScene" path="res://hud.tscn" id="10_6p4q2"]
+[ext_resource type="Script" path="res://hud.gd" id="11_1vpcs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mqgew"]
+texture = ExtResource("5_w3v2p")
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:6/0 = 0
+12:6/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -1, -8, -1)
+12:6/0/physics_layer_1/polygon_0/one_way = true
+15:6/0 = 0
+15:6/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -1, -8, -1)
+15:6/0/physics_layer_1/polygon_0/one_way = true
+18:6/0 = 0
+18:6/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -1, -8, -1)
+18:6/0/physics_layer_1/polygon_0/one_way = true
+
+[sub_resource type="TileSet" id="TileSet_r4b1s"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_mqgew")
+
+[node name="Arena" type="Node2D" unique_id=1667539235]
+script = ExtResource("1_g8a64")
+
+[node name="BackdropLayer" type="CanvasLayer" parent="." unique_id=833017681]
+layer = -10
+
+[node name="DeepVoid" type="ColorRect" parent="BackdropLayer" unique_id=136055930]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.051, 0.094, 0.129, 1)
+
+[node name="ParallaxFar" type="Parallax2D" parent="." unique_id=683564740]
+scroll_scale = Vector2(0.15, 0.05)
+repeat_size = Vector2(512, 0)
+repeat_times = 3
+
+[node name="Clouds_0" type="Sprite2D" parent="ParallaxFar" unique_id=205901850]
+modulate = Color(0.75, 0.85, 1, 0.28)
+position = Vector2(0, 16)
+texture = ExtResource("2_uvldv")
+centered = false
+
+[node name="Clouds_1" type="Sprite2D" parent="ParallaxFar" unique_id=2123844582]
+modulate = Color(0.75, 0.85, 1, 0.28)
+position = Vector2(256, 16)
+texture = ExtResource("2_uvldv")
+centered = false
+
+[node name="ParallaxMid" type="Parallax2D" parent="." unique_id=2089550166]
+scroll_scale = Vector2(0.45, 0.15)
+repeat_size = Vector2(960, 0)
+repeat_times = 2
+
+[node name="CastleInteriorBG" type="Sprite2D" parent="ParallaxMid" unique_id=2096108936]
+modulate = Color(0.85, 0.9, 0.95, 0.92)
+position = Vector2(0, 32)
+texture = ExtResource("3_nb1nt")
+centered = false
+
+[node name="ParallaxNear" type="Parallax2D" parent="." unique_id=110218517]
+scroll_scale = Vector2(0.75, 0.3)
+repeat_size = Vector2(512, 0)
+repeat_times = 3
+
+[node name="GothicSilhouette_0" type="Sprite2D" parent="ParallaxNear" unique_id=667775174]
+modulate = Color(0.08, 0.1, 0.15, 0.45)
+position = Vector2(0, 166)
+texture = ExtResource("4_u834y")
+centered = false
+
+[node name="GothicSilhouette_1" type="Sprite2D" parent="ParallaxNear" unique_id=963916585]
+modulate = Color(0.08, 0.1, 0.15, 0.45)
+position = Vector2(256, 166)
+texture = ExtResource("4_u834y")
+centered = false
+
+[node name="ArenaTileMap" type="TileMapLayer" parent="." unique_id=1087148701]
+tile_map_data = PackedByteArray("AAAAABUAAAACAAIAAAAAABYAAAACAAMAAAAAABcAAAACAAMAAAABABUAAAADAAIAAAABABYAAAADAAMAAAABABcAAAADAAMAAAACABUAAAACAAIAAAACABYAAAACAAMAAAACABcAAAACAAMAAAADABUAAAADAAIAAAADABYAAAADAAMAAAADABcAAAADAAMAAAAEABUAAAACAAIAAAAEABYAAAACAAMAAAAEABcAAAACAAMAAAAFABUAAAADAAIAAAAFABYAAAADAAMAAAAFABcAAAADAAMAAAAGABUAAAACAAIAAAAGABYAAAACAAMAAAAGABcAAAACAAMAAAAHABUAAAADAAIAAAAHABYAAAADAAMAAAAHABcAAAADAAMAAAAIABUAAAACAAIAAAAIABYAAAACAAMAAAAIABcAAAACAAMAAAAJABUAAAADAAIAAAAJABYAAAADAAMAAAAJABcAAAADAAMAAAAKABUAAAACAAIAAAAKABYAAAACAAMAAAAKABcAAAACAAMAAAALABUAAAADAAIAAAALABYAAAADAAMAAAALABcAAAADAAMAAAAMABUAAAACAAIAAAAMABYAAAACAAMAAAAMABcAAAACAAMAAAANABUAAAADAAIAAAANABYAAAADAAMAAAANABcAAAADAAMAAAAOABUAAAACAAIAAAAOABYAAAACAAMAAAAOABcAAAACAAMAAAAPABUAAAADAAIAAAAPABYAAAADAAMAAAAPABcAAAADAAMAAAAQABUAAAACAAIAAAAQABYAAAACAAMAAAAQABcAAAACAAMAAAARABUAAAADAAIAAAARABYAAAADAAMAAAARABcAAAADAAMAAAASABUAAAACAAIAAAASABYAAAACAAMAAAASABcAAAACAAMAAAATABUAAAADAAIAAAATABYAAAADAAMAAAATABcAAAADAAMAAAAUABUAAAACAAIAAAAUABYAAAACAAMAAAAUABcAAAACAAMAAAAVABUAAAADAAIAAAAVABYAAAADAAMAAAAVABcAAAADAAMAAAAWABUAAAACAAIAAAAWABYAAAACAAMAAAAWABcAAAACAAMAAAAXABUAAAADAAIAAAAXABYAAAADAAMAAAAXABcAAAADAAMAAAAYABUAAAACAAIAAAAYABYAAAACAAMAAAAYABcAAAACAAMAAAAZABUAAAADAAIAAAAZABYAAAADAAMAAAAZABcAAAADAAMAAAAaABUAAAACAAIAAAAaABYAAAACAAMAAAAaABcAAAACAAMAAAAbABUAAAADAAIAAAAbABYAAAADAAMAAAAbABcAAAADAAMAAAAcABUAAAACAAIAAAAcABYAAAACAAMAAAAcABcAAAACAAMAAAAdABUAAAADAAIAAAAdABYAAAADAAMAAAAdABcAAAADAAMAAAAeABUAAAACAAIAAAAeABYAAAACAAMAAAAeABcAAAACAAMAAAAfABUAAAADAAIAAAAfABYAAAADAAMAAAAfABcAAAADAAMAAAAgABUAAAACAAIAAAAgABYAAAACAAMAAAAgABcAAAACAAMAAAAhABUAAAADAAIAAAAhABYAAAADAAMAAAAhABcAAAADAAMAAAAiABUAAAACAAIAAAAiABYAAAACAAMAAAAiABcAAAACAAMAAAAjABUAAAADAAIAAAAjABYAAAADAAMAAAAjABcAAAADAAMAAAAkABUAAAACAAIAAAAkABYAAAACAAMAAAAkABcAAAACAAMAAAAlABUAAAADAAIAAAAlABYAAAADAAMAAAAlABcAAAADAAMAAAAmABUAAAACAAIAAAAmABYAAAACAAMAAAAmABcAAAACAAMAAAAnABUAAAADAAIAAAAnABYAAAADAAMAAAAnABcAAAADAAMAAAAoABUAAAACAAIAAAAoABYAAAACAAMAAAAoABcAAAACAAMAAAApABUAAAADAAIAAAApABYAAAADAAMAAAApABcAAAADAAMAAAAqABUAAAACAAIAAAAqABYAAAACAAMAAAAqABcAAAACAAMAAAArABUAAAADAAIAAAArABYAAAADAAMAAAArABcAAAADAAMAAAAsABUAAAACAAIAAAAsABYAAAACAAMAAAAsABcAAAACAAMAAAAtABUAAAADAAIAAAAtABYAAAADAAMAAAAtABcAAAADAAMAAAAuABUAAAACAAIAAAAuABYAAAACAAMAAAAuABcAAAACAAMAAAAvABUAAAADAAIAAAAvABYAAAADAAMAAAAvABcAAAADAAMAAAAAAAAAAAACAAMAAAABAAAAAAAFAAMAAAAuAAAAAAAFAAMAAAAvAAAAAAADAAMAAAAAAAEAAAACAAMAAAABAAEAAAAFAAMAAAAuAAEAAAAFAAMAAAAvAAEAAAADAAMAAAAAAAIAAAACAAMAAAABAAIAAAAFAAMAAAAuAAIAAAAFAAMAAAAvAAIAAAADAAMAAAAAAAMAAAACAAMAAAABAAMAAAAFAAMAAAAuAAMAAAAFAAMAAAAvAAMAAAADAAMAAAAAAAQAAAACAAMAAAABAAQAAAAFAAMAAAAuAAQAAAAFAAMAAAAvAAQAAAADAAMAAAAAAAUAAAACAAMAAAABAAUAAAAFAAMAAAAuAAUAAAAFAAMAAAAvAAUAAAADAAMAAAAAAAYAAAACAAMAAAABAAYAAAAFAAMAAAAuAAYAAAAFAAMAAAAvAAYAAAADAAMAAAAAAAcAAAACAAMAAAABAAcAAAAFAAMAAAAuAAcAAAAFAAMAAAAvAAcAAAADAAMAAAAAAAgAAAACAAMAAAABAAgAAAAFAAMAAAAuAAgAAAAFAAMAAAAvAAgAAAADAAMAAAAAAAkAAAACAAMAAAABAAkAAAAFAAMAAAAuAAkAAAAFAAMAAAAvAAkAAAADAAMAAAAAAAoAAAACAAMAAAABAAoAAAAFAAMAAAAuAAoAAAAFAAMAAAAvAAoAAAADAAMAAAAAAAsAAAACAAMAAAABAAsAAAAFAAMAAAAuAAsAAAAFAAMAAAAvAAsAAAADAAMAAAAAAAwAAAACAAMAAAABAAwAAAAFAAMAAAAuAAwAAAAFAAMAAAAvAAwAAAADAAMAAAAAAA0AAAACAAMAAAABAA0AAAAFAAMAAAAuAA0AAAAFAAMAAAAvAA0AAAADAAMAAAAAAA4AAAACAAMAAAABAA4AAAAFAAMAAAAuAA4AAAAFAAMAAAAvAA4AAAADAAMAAAAAAA8AAAACAAMAAAABAA8AAAAFAAMAAAAuAA8AAAAFAAMAAAAvAA8AAAADAAMAAAAAABAAAAACAAMAAAABABAAAAAFAAMAAAAuABAAAAAFAAMAAAAvABAAAAADAAMAAAAAABEAAAACAAMAAAABABEAAAAFAAMAAAAuABEAAAAFAAMAAAAvABEAAAADAAMAAAAAABIAAAACAAMAAAABABIAAAAFAAMAAAAuABIAAAAFAAMAAAAvABIAAAADAAMAAAAAABMAAAACAAMAAAABABMAAAAFAAMAAAAuABMAAAAFAAMAAAAvABMAAAADAAMAAAAAABQAAAACAAMAAAABABQAAAAFAAMAAAAuABQAAAAFAAMAAAAvABQAAAADAAMAAAAIABEAAAAMAAYAAAAJABEAAAAPAAYAAAAKABEAAAAPAAYAAAALABEAAAAPAAYAAAAMABEAAAAPAAYAAAANABEAAAAPAAYAAAAOABEAAAAPAAYAAAAPABEAAAAPAAYAAAAQABEAAAASAAYAAAAfABEAAAAMAAYAAAAgABEAAAAPAAYAAAAhABEAAAAPAAYAAAAiABEAAAAPAAYAAAAjABEAAAAPAAYAAAAkABEAAAAPAAYAAAAlABEAAAAPAAYAAAAmABEAAAAPAAYAAAAnABEAAAASAAYAAAA=")
+tile_set = SubResource("TileSet_r4b1s")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1076495966 instance=ExtResource("6_1s3fb")]
+position = Vector2(192, 336)
+collision_layer = 4
+collision_mask = 11
+floor_constant_speed = true
+floor_snap_length = 4.0
+script = ExtResource("7_1pekq")
+
+[node name="NightBorne" type="CharacterBody2D" parent="." unique_id=1704861993 instance=ExtResource("8_ffcej")]
+position = Vector2(576, 336)
+collision_layer = 8
+collision_mask = 3
+floor_constant_speed = true
+floor_snap_length = 4.0
+
+[node name="ArenaCamera2D" type="Camera2D" parent="." unique_id=1311654025]
+position = Vector2(240, 260)
+limit_left = 0
+limit_top = 0
+limit_right = 768
+limit_bottom = 384
+script = ExtResource("9_3vubs")
+target_path = NodePath("../Player")
+secondary_target_path = NodePath("../NightBorne")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2072204333 instance=ExtResource("10_6p4q2")]
+script = ExtResource("11_1vpcs")

@@ -1,0 +1,71 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/panel_opaque_venom_stone.png" id="1_panel"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_venom_acid_normal.png" id="2_btn_n"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_venom_acid_hover.png" id="3_btn_h"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_venom_acid_pressed.png" id="4_btn_p"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/panels_buttons/btn_venom_acid_disabled.png" id="5_btn_d"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/bars_orbs/bar_bg.png" id="6_bar_bg"]
+[ext_resource type="Texture2D" path="res://toxic_dark_ui_pack_v2/bars_orbs/bar_fill_hp_blood.png" id="7_bar_hp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("1_panel")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_n"]
+texture = ExtResource("2_btn_n")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_h"]
+texture = ExtResource("3_btn_h")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_p"]
+texture = ExtResource("4_btn_p")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_d"]
+texture = ExtResource("5_btn_d")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_bg"]
+texture = ExtResource("6_bar_bg")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_hp"]
+texture = ExtResource("7_bar_hp")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[resource]
+Button/colors/font_color = Color(0.92, 0.9, 0.84, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.45, 0.48, 1)
+Button/colors/font_hover_color = Color(0.75, 0.95, 0.45, 1)
+Button/styles/disabled = SubResource("StyleBoxTexture_btn_d")
+Button/styles/hover = SubResource("StyleBoxTexture_btn_h")
+Button/styles/normal = SubResource("StyleBoxTexture_btn_n")
+Button/styles/pressed = SubResource("StyleBoxTexture_btn_p")
+Panel/styles/panel = SubResource("StyleBoxTexture_panel")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_bar_bg")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_hp")

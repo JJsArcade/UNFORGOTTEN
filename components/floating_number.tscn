@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/floating_number.gd" id="1_float"]
+
+[node name="FloatingNumber" type="Node2D"]
+z_index = 20
+texture_filter = 1
+script = ExtResource("1_float")
+
+[node name="SpriteRow" type="Node2D" parent="."]
+texture_filter = 1
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+offset_left = -28.0
+offset_top = -10.0
+offset_right = 28.0
+offset_bottom = 10.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://components/soul_bolt.gd" id="1_bolt"]
+[ext_resource type="PackedScene" path="res://components/hitbox.tscn" id="2_hitbox"]
+[ext_resource type="SpriteFrames" path="res://assets/AW_Lich_King_v1.0/Godot/Lich_Blood_FX.tres" id="3_fx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bolt"]
+resource_local_to_scene = true
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_world"]
+size = Vector2(12, 10)
+
+[node name="SoulBolt" type="Node2D"]
+z_index = 12
+texture_filter = 1
+script = ExtResource("1_bolt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.72, 0.72)
+sprite_frames = ExtResource("3_fx")
+animation = &"SoulBolt"
+centered = false
+offset = Vector2(-46, -16)
+
+[node name="Hitbox" parent="." instance=ExtResource("2_hitbox")]
+collision_layer = 64
+collision_mask = 32
+
+[node name="CollisionShape2D" parent="Hitbox" index="0"]
+shape = SubResource("RectangleShape2D_bolt")
+
+[node name="WorldDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldDetector"]
+shape = SubResource("RectangleShape2D_world")
+
+[editable path="Hitbox"]
